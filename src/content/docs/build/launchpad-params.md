@@ -59,8 +59,8 @@ Some chains recognise additional tokens (e.g. USDC on X Layer Testnet) for agent
 
 * Graduation condition: the curve's market-cap threshold in the reserve token is reached (curve supply sold out)
 * At graduation the remaining 15% of supply is minted and paired with the raised reserves into a **liquidity position on the chain's DEX** (PancakeSwap Infinity on BSC, Uniswap v4 on Base)
-* The pool opens at the curve's **final price**. The 15% can only be paired with part of the reserves at that price, so with the default curve a sizeable part of what was raised is not added to the pool. It stays in the Bond contract
-* The **LP position is locked for good** in BitAgent's own [position locker](/reference/contracts/#launchpad--vault-contracts), which has no function to withdraw liquidity. The locker's owner can only collect the pool's trading fees. Older BSC tokens that graduated to PancakeSwap V3 have their LP in the UNCX locker instead
+* The pool opens at the curve's **final price**. At that price the 15% pairs with only part of the raised reserves. The rest goes into a second position in the same pool that holds only the reserve token, below the opening price, where it backs sells. Tokens that graduated before 31 December 2026 don't have this second position
+* **LP positions are locked for good** in BitAgent's own [position locker](/reference/contracts/#launchpad--vault-contracts), which has no function to withdraw liquidity. The locker's owner can only collect the pool's trading fees. Older BSC tokens that graduated to PancakeSwap V3 have their LP in the UNCX locker instead
 * On BSC a small pool-launch fee (in the reserve token) is taken at graduation. Base has none
 * After graduation: Agent becomes **Immortal**, enters [Rankings](/platform/rankings/) and Stake list
 * Users can vote, earn emission rewards, add Bribes
