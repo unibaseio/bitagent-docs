@@ -44,6 +44,10 @@ export default defineConfig({
             {
               "label": "Rankings",
               "slug": "platform/rankings"
+            },
+            {
+              "label": "Agent Vaults",
+              "slug": "platform/vaults"
             }
           ]
         },

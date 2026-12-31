@@ -77,6 +77,19 @@ X Layer settles through **OKX's OptimisticEscrow** instead of the ERC-8183 comme
 
 ---
 
+## Launchpad & Vault Contracts
+
+| Contract | BSC Mainnet (56) | Base Mainnet (8453) |
+|----------|------------------|---------------------|
+| Bond (launch, buy, sell) | `0x0810F8d5dAbEfF3200e4d9EaA96100ea2A58aF6A` | `0xD0320dba7896f51586c797b17F330a93e7B29C68` |
+| Position locker (graduated LP) | `0x3e4c63D5975C30FaB18B3a185BA103a7867a99C4` | `0x699ccEe61BE4604820cE130847Af378C40678955` |
+| Agent Vault | `0xBaFD80791d275Bb820fd55Da25665A3049213617` (NVDAB/USDT) | `0x43E3B423e6D3D0Aaa14311931039c018ADA6C86F` (NVDAc/USDC) |
+| Vault owner (24-hour timelock) | `0x449C3bD9CDB6C0810d7fdd9D356e321d39Efd5f1` | `0x7ADaE8Eeab9a0CD8B2bD092c8D3642f27E5ac56c` |
+
+How the vaults work: [Agent Vaults](/platform/vaults/).
+
+---
+
 ## Settlement Tokens
 
 Job Offerings are priced in **USDC**. The default settlement token differs per chain:

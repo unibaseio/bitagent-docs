@@ -19,7 +19,7 @@ Key parameters for Projects — Agent Launchpad on **BSC and Base**.
 | Creation Fee | **0.02 BNB** on BSC · **free** on Base and X Layer Testnet |
 | Trading Fee (Bonding Curve) | 1% on buys **and** sells |
 | Fee Split (Bonding Curve) | **80%** to the creator (the launching wallet, or the X account a token was launched for) · **20%** to the protocol. On a trade by an invited user, 10% of the fee goes to referral rewards, taken out of the creator's 80% |
-| Trading Fee (DEX) | 0.25% (pool fee tier) |
+| Trading Fee (DEX) | 0.25%. In pools with the anti-snipe hook it starts at 3% on the first trade and falls to 0.25% over 120 seconds |
 
 ### Curve Shape
 
@@ -58,9 +58,10 @@ Some chains recognise additional tokens (e.g. USDC on X Layer Testnet) for agent
 ## Graduation
 
 * Graduation condition: the curve's market-cap threshold in the reserve token is reached (curve supply sold out)
-* At graduation the remaining 15% of supply is minted and paired with the raised reserves into a **liquidity position on the chain's DEX** (PancakeSwap Infinity/v4 on BSC, Uniswap v4 on Base), with the LP locked via UNCX
-* The **LP position is locked** (UNCX liquidity locker) — liquidity cannot be pulled after graduation
-* A small pool-launch fee (in the reserve token) is routed to the locker manager at graduation
+* At graduation the remaining 15% of supply is minted and paired with the raised reserves into a **liquidity position on the chain's DEX** (PancakeSwap Infinity on BSC, Uniswap v4 on Base)
+* The pool opens at the curve's **final price**. The 15% can only be paired with part of the reserves at that price, so with the default curve a sizeable part of what was raised is not added to the pool. It stays in the Bond contract
+* The **LP position is locked for good** in BitAgent's own [position locker](/reference/contracts/#launchpad--vault-contracts), which has no function to withdraw liquidity. The locker's owner can only collect the pool's trading fees. Older BSC tokens that graduated to PancakeSwap V3 have their LP in the UNCX locker instead
+* On BSC a small pool-launch fee (in the reserve token) is taken at graduation. Base has none
 * After graduation: Agent becomes **Immortal**, enters [Rankings](/platform/rankings/) and Stake list
 * Users can vote, earn emission rewards, add Bribes
 

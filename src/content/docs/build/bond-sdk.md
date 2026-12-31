@@ -65,7 +65,7 @@ const token = bitagent
 const detail = await token.getDetail();
 
 detail.info.currentSupply;  // tokens minted so far
-detail.info.maxSupply;      // 10,000,000,000 for a standard launch
+detail.info.maxSupply;      // curve supply: 8,500,000,000 for a standard launch
 detail.steps;               // the price ladder (~100 steps)
 detail.mintRoyalty;         // buy fee, in bp (100 = 1%)
 detail.burnRoyalty;         // sell fee, in bp
@@ -189,7 +189,7 @@ await newToken.create({
   curveData: {
     curveType: 'EXPONENTIAL',          // or LINEAR / FLAT / LOGARITHMIC
     stepCount: 100,
-    maxSupply: 10_000_000_000,
+    maxSupply: 8_500_000_000,          // curve supply, not total supply
     initialMintingPrice: 8e-6,
     finalMintingPrice: 8e-5,
   },
@@ -198,6 +198,10 @@ await newToken.create({
   onError: (e) => console.error(e),
 });
 ```
+
+:::caution
+**`curveData.maxSupply` is what the curve sells, not the token's total supply.** Every token has a total supply of 10B, and what the curve doesn't sell is minted into the DEX pool at graduation. Use `8_500_000_000`, as the launch page does, to leave 1.5B for the pool. With `10_000_000_000` nothing is left for the pool, so the buy that would complete the curve reverts and the token can't graduate.
+:::
 
 :::note
 Reserve tokens with **6 decimals (USDC)** use a flat single-tier `LINEAR` curve (`initialMintingPrice` = `finalMintingPrice` = 1e-6): USDC cannot represent a price below 1e-6, so an exponential ladder would quantize into one tier anyway. Per-chain reserve tokens, the optional DEV Reserve, and curve defaults: [Launchpad Parameters](/build/launchpad-params/).
